@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimarket Kathy | Tus compras diarias, más cerca, más fácil y con mejores ofertas</title>
+    <meta name="description" content="Minimarket Kathy es tu almacén de barrio cercano. Encuentra productos de primera necesidad, abarrotes, lácteos, bebidas, carnes y ofertas diarias cerca de tu casa.">
+    
+    <!-- Open Graph / Local SEO -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Minimarket Kathy - Tus compras diarias más cerca y más fácil">
+    <meta property="og:description" content="Ahorra tiempo y dinero en tus compras del día a día. Consulta ofertas y disponibilidad directamente por WhatsApp.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=1200&q=80">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#DC2626',
+                            redhover: '#B91C1C',
+                            yellow: '#F59E0B',
+                            dark: '#111827',
+                            green: '#25D366', // WhatsApp color
+                            greenhover: '#128C7E',
+                            cream: '#FEF3C7',
+                            lightbg: '#F9FAFB'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Local Business Schema (SEO) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "GroceryStore",
+      "name": "Minimarket Kathy",
+      "image": "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=800&q=80",
+      "description": "Minimarket Kathy: tus compras diarias, más cerca, más fácil y con mejores ofertas.",
+      "priceRange": "$$",
+      "currenciesAccepted": "CLP",
+      "paymentAccepted": "Efectivo, Tarjetas de Débito, Tarjetas de Crédito, Transferencia"
+    }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .badge-pulse {
+            animation: pulse-ring 2s infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .offer-card-glow {
+            transition: all 0.3s ease;
+        }
+        .offer-card-glow:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -6px rgba(220, 38, 38, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-red selection:text-white pb-20 md:pb-0">
+
+    <!-- QUICK DATA CONFIGURATOR (Hero Bar for user to edit placeholders interactively) -->
+    <div id="config-bar" class="bg-brand-dark text-slate-200 text-xs py-2 px-4 border-b border-slate-700">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="bg-brand-yellow text-slate-900 font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wider">Modo Edición Rápida</span>
+                <span class="hidden md:inline text-slate-300">Personaliza los datos faltantes en tiempo real para previsualizar la web oficial:</span>
+            </div>
+            <button onclick="toggleConfigModal()" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 px-3 py-1 rounded-md font-semibold text-xs transition flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-pen-to-square"></i>
+                <span>Editar [DATOS PENDIENTES]</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- LOGO -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-brand-red to-rose-700 rounded-xl flex items-center justify-center text-white font-extrabold text-xl shadow-md group-hover:scale-105 transition-transform">
+                        MK
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-extrabold text-lg md:text-xl text-slate-900 leading-tight tracking-tight">Minimarket <span class="text-brand-red">Kathy</span></span>
+                        <span class="text-[11px] text-slate-500 font-medium tracking-wide">Tus compras diarias cerca de casa</span>
+                    </div>
+                </a>
+
+                <!-- DESKTOP NAV -->
+                <nav class="hidden md:flex items-center gap-8 font-semibold text-sm text-slate-700">
+                    <a href="#ofertas" class="hover:text-brand-red transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-fire text-brand-red"></i> Ofertas
+                    </a>
+                    <a href="#por-que" class="hover:text-brand-red transition">¿Por qué elegirnos?</a>
+                    <a href="#categorias" class="hover:text-brand-red transition">Categorías</a>
+                    <a href="#testimonios" class="hover:text-brand-red transition">Opiniones</a>
+                    <a href="#contacto" class="hover:text-brand-red transition">Ubicación</a>
+                </nav>
+
+                <!-- DESKTOP ACTION BUTTON -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="#ofertas" class="bg-brand-red hover:bg-brand-redhover text-white font-bold px-4 py-2.5 rounded-xl shadow-md shadow-brand-red/20 transition-all hover:shadow-lg hover:scale-[1.02] text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-tags"></i> Ver Ofertas
+                    </a>
+                    <a href="#" onclick="openWhatsApp(event)" class="bg-brand-green hover:bg-brand-greenhover text-white font-bold px-4 py-2.5 rounded-xl shadow-md shadow-brand-green/20 transition-all hover:scale-[1.02] text-sm flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp
+                    </a>
+                </div>
+
+                <!-- MOBILE MENU BUTTON -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Abrir Menú">
+                    <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- MOBILE MENU CONTAINER -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3 shadow-xl">
+            <a href="#ofertas" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-slate-800 font-bold hover:bg-rose-50 hover:text-brand-red flex items-center gap-2">
+                <i class="fa-solid fa-fire text-brand-red"></i> Ver Ofertas Destacadas
+            </a>
+            <a href="#por-que" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50">
+                ¿Por qué Minimarket Kathy?
+            </a>
+            <a href="#categorias" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50">
+                Categorías de Productos
+            </a>
+            <a href="#testimonios" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50">
+                Lo que dicen nuestros clientes
+            </a>
+            <a href="#contacto" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50">
+                Ubicación y Horarios
+            </a>
+            <div class="pt-2 grid grid-cols-2 gap-2">
+                <a href="#ofertas" onclick="toggleMobileMenu()" class="text-center bg-brand-red text-white py-3 rounded-xl font-bold text-sm shadow">
+                    Ver ofertas
+                </a>
+                <a href="#" onclick="openWhatsApp(event); toggleMobileMenu();" class="text-center bg-brand-green text-white py-3 rounded-xl font-bold text-sm shadow flex items-center justify-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 1 — HERO -->
+    <section class="relative bg-gradient-to-b from-rose-50 via-slate-50 to-white pt-8 pb-12 md:pt-16 md:pb-20 overflow-hidden">
+        <!-- Subtle decorative blobs -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-red/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 -left-24 w-80 h-80 bg-brand-yellow/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- HERO CONTENT -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    
+                    <!-- LOCAL BADGE -->
+                    <div class="inline-flex items-center gap-2 bg-white border border-rose-200 text-brand-red px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-brand-red animate-ping"></span>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Tu almacén de barrio de confianza</span>
+                    </div>
+
+                    <!-- MAIN TITLE (Exact requested promise) -->
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.15]">
+                        Tus compras diarias, <span class="text-brand-red underline decoration-brand-yellow/60 decoration-wavy">más cerca</span>, más fácil y con mejores ofertas.
+                    </h1>
+
+                    <!-- SUBTITLE -->
+                    <p class="text-base sm:text-lg md:text-xl text-slate-600 font-normal max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Encuentra productos de uso diario, promociones y ofertas pensadas para tu bolsillo, cerca de casa y con atención cercana.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#ofertas" class="w-full sm:w-auto bg-brand-red hover:bg-brand-redhover text-white text-base font-extrabold px-8 py-4 rounded-2xl shadow-lg shadow-brand-red/25 transition-all hover:scale-[1.02] flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-fire text-brand-yellow"></i>
+                            <span>Ver ofertas</span>
+                        </a>
+
+                        <a href="#" onclick="openWhatsApp(event)" class="w-full sm:w-auto bg-brand-green hover:bg-brand-greenhover text-white text-base font-extrabold px-7 py-4 rounded-2xl shadow-lg shadow-brand-green/25 transition-all hover:scale-[1.02] flex items-center justify-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>Habla con nosotros por WhatsApp</span>
+                        </a>
+                    </div>
+
+                    <!-- TRUST MICRO BADGES -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs font-semibold text-slate-500">
+                        <span class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-check text-emerald-500"></i> Sin filas largas
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-check text-emerald-500"></i> Precios de barrio
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-check text-emerald-500"></i> Atención rapida y amable
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- HERO VISUAL / CARD HIGHLIGHT -->
+                <div class="lg:col-span-5">
+                    <div class="relative max-w-md mx-auto lg:max-w-none">
+                        
+                        <!-- MAIN IMAGE CARD -->
+                        <div class="relative bg-white p-3 rounded-3xl shadow-2xl border border-slate-100 overflow-hidden transform lg:rotate-1 hover:rotate-0 transition-transform duration-500">
+                            <img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Minimarket Kathy exhibición de productos" 
+                                 class="w-full h-72 sm:h-80 object-cover rounded-2xl"
+                                 onerror="this.src='https://placehold.co/800x600/DC2626/FFFFFF?text=Minimarket+Kathy'">
+                            
+                            <div class="p-4 bg-white">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-brand-red bg-rose-50 px-2.5 py-1 rounded-md">
+                                        🔥 Oferta destacada de hoy
+                                    </span>
+                                    <span class="text-xs font-semibold text-slate-400">Pocas unidades</span>
+                                </div>
+                                <h3 class="font-bold text-slate-800 text-lg">Canasta Familiar de Uso Diario</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Aceite, arroz, leche, pan y productos de almacén al mejor precio.</p>
+                                <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-3">
+                                    <div>
+                                        <span class="text-xs text-slate-400 line-through mr-1 font-medium">$12.990</span>
+                                        <span class="text-xl font-extrabold text-brand-red">$9.990</span>
+                                    </div>
+                                    <button onclick="openWhatsAppOffer('Canasta Familiar de Uso Diario', '$9.990')" class="bg-brand-green hover:bg-emerald-600 text-white px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow transition">
+                                        <i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FLOATING WHATSAPP CALLOUT -->
+                        <div class="absolute -bottom-4 -left-4 sm:-bottom-6 sm:-left-6 bg-white p-3.5 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3 max-w-[240px]">
+                            <div class="w-10 h-10 rounded-full bg-brand-green/20 text-brand-green flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-xs font-bold text-slate-800">¿Buscas algo específico?</p>
+                                <p class="text-[11px] text-slate-500">Escríbenos y te confirmamos en minutos.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2 — OFERTAS DESTACADAS -->
+    <section id="ofertas" class="py-12 md:py-20 bg-white border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- SECTION HEADER -->
+            <div class="text-center max-w-3xl mx-auto mb-10 md:mb-14">
+                <div class="inline-flex items-center gap-2 bg-amber-50 text-amber-700 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-bolt text-brand-yellow"></i> Precios de Ahorro Diario
+                </div>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+                    🔥 Ofertas que vale la pena aprovechar
+                </h2>
+                <p class="mt-3 text-slate-600 text-base sm:text-lg">
+                    Revisa nuestras promociones y encuentra oportunidades para ahorrar en tus compras del día a día.
+                </p>
+            </div>
+
+            <!-- OFFERS GRID -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- OFFER ITEM 1 -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden offer-card-glow flex flex-col">
+                    <div class="relative bg-white p-4 flex items-center justify-center">
+                        <span class="absolute top-3 left-3 bg-brand-red text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider shadow">
+                            Ahorro 20%
+                        </span>
+                        <img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&fit=crop&w=500&q=80" 
+                             alt="Lácteos y Bebidas" 
+                             class="h-44 object-contain rounded-xl"
+                             onerror="this.src='https://placehold.co/400x300/F59E0B/FFFFFF?text=[PRODUCTO+OFERTA+01]'">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between bg-white border-t border-slate-100">
+                        <div>
+                            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Lácteos</span>
+                            <h3 class="font-bold text-slate-900 text-base mt-0.5 line-clamp-1" data-field="prod1-name">[PRODUCTO OFERTA 01] Leche Entera Pack 1L</h3>
+                            <p class="text-xs text-slate-500 mt-1">Fresca, ideal para el desayuno diario del hogar.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100">
+                            <div class="flex items-baseline gap-2 mb-3">
+                                <span class="text-2xl font-black text-brand-red" data-field="prod1-price">$3.990</span>
+                                <span class="text-xs font-semibold text-slate-400 line-through" data-field="prod1-old">$4.990</span>
+                            </div>
+                            <button onclick="openWhatsAppOffer('Leche Entera Pack 1L', '$3.990')" class="w-full bg-brand-red hover:bg-brand-redhover text-white text-xs font-bold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                                <span>Quiero esta oferta</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OFFER ITEM 2 -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden offer-card-glow flex flex-col">
+                    <div class="relative bg-white p-4 flex items-center justify-center">
+                        <span class="absolute top-3 left-3 bg-brand-red text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider shadow">
+                            OFERTA
+                        </span>
+                        <img src="https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=500&q=80" 
+                             alt="Carnes y Pollo" 
+                             class="h-44 object-contain rounded-xl"
+                             onerror="this.src='https://placehold.co/400x300/DC2626/FFFFFF?text=[PRODUCTO+OFERTA+02]'">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between bg-white border-t border-slate-100">
+                        <div>
+                            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Carnes / Pollo</span>
+                            <h3 class="font-bold text-slate-900 text-base mt-0.5 line-clamp-1" data-field="prod2-name">[PRODUCTO OFERTA 02] Pechuga de Pollo Fresca 1kg</h3>
+                            <p class="text-xs text-slate-500 mt-1">Corte fresco y seleccionado para tus almuerzos.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100">
+                            <div class="flex items-baseline gap-2 mb-3">
+                                <span class="text-2xl font-black text-brand-red" data-field="prod2-price">$4.490</span>
+                                <span class="text-xs font-semibold text-slate-400 line-through" data-field="prod2-old">$5.600</span>
+                            </div>
+                            <button onclick="openWhatsAppOffer('Pechuga de Pollo Fresca 1kg', '$4.490')" class="w-full bg-brand-red hover:bg-brand-redhover text-white text-xs font-bold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                                <span>Quiero esta oferta</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OFFER ITEM 3 -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden offer-card-glow flex flex-col">
+                    <div class="relative bg-white p-4 flex items-center justify-center">
+                        <span class="absolute top-3 left-3 bg-brand-yellow text-slate-900 text-[11px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider shadow">
+                            Imperdible
+                        </span>
+                        <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=500&q=80" 
+                             alt="Bebidas y Refrescos" 
+                             class="h-44 object-contain rounded-xl"
+                             onerror="this.src='https://placehold.co/400x300/25D366/FFFFFF?text=[PRODUCTO+OFERTA+03]'">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between bg-white border-t border-slate-100">
+                        <div>
+                            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Bebidas</span>
+                            <h3 class="font-bold text-slate-900 text-base mt-0.5 line-clamp-1" data-field="prod3-name">[PRODUCTO OFERTA 03] Bebida de la Casa 2.5L Pack x2</h3>
+                            <p class="text-xs text-slate-500 mt-1">Heladita y lista para llevar a la mesa familiar.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100">
+                            <div class="flex items-baseline gap-2 mb-3">
+                                <span class="text-2xl font-black text-brand-red" data-field="prod3-price">$2.890</span>
+                                <span class="text-xs font-semibold text-slate-400 line-through" data-field="prod3-old">$3.400</span>
+                            </div>
+                            <button onclick="openWhatsAppOffer('Bebida de la Casa 2.5L Pack x2', '$2.890')" class="w-full bg-brand-red hover:bg-brand-redhover text-white text-xs font-bold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                                <span>Quiero esta oferta</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OFFER ITEM 4 -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden offer-card-glow flex flex-col">
+                    <div class="relative bg-white p-4 flex items-center justify-center">
+                        <span class="absolute top-3 left-3 bg-brand-red text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider shadow">
+                            Especial Aseo
+                        </span>
+                        <img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=500&q=80" 
+                             alt="Artículos de Aseo" 
+                             class="h-44 object-contain rounded-xl"
+                             onerror="this.src='https://placehold.co/400x300/111827/FFFFFF?text=[PRODUCTO+OFERTA+04]'">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between bg-white border-t border-slate-100">
+                        <div>
+                            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Aseo e Higiene</span>
+                            <h3 class="font-bold text-slate-900 text-base mt-0.5 line-clamp-1" data-field="prod4-name">[PRODUCTO OFERTA 04] Pack Detergente + Suavizante</h3>
+                            <p class="text-xs text-slate-500 mt-1">Rendimiento garantizado para la ropa de toda la familia.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100">
+                            <div class="flex items-baseline gap-2 mb-3">
+                                <span class="text-2xl font-black text-brand-red" data-field="prod4-price">$5.990</span>
+                                <span class="text-xs font-semibold text-slate-400 line-through" data-field="prod4-old">$7.500</span>
+                            </div>
+                            <button onclick="openWhatsAppOffer('Pack Detergente + Suavizante', '$5.990')" class="w-full bg-brand-red hover:bg-brand-redhover text-white text-xs font-bold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                                <span>Quiero esta oferta</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- NOTICE FOR EDITABLE PLACEHOLDERS -->
+            <div class="mt-8 bg-amber-50 border border-amber-200 rounded-xl p-4 text-center">
+                <p class="text-xs text-amber-800 font-medium">
+                    📌 <strong>¿Tienes nuevas promociones esta semana?</strong> Haz clic en <button onclick="toggleConfigModal()" class="underline font-bold text-amber-900">Modo Edición</button> para actualizar nombres, precios o enlaces de WhatsApp.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 3 — ¿POR QUÉ MINIMARKET KATHY? -->
+    <section id="por-que" class="py-12 md:py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-brand-red">Tu mejor opción en el barrio</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight mt-1">
+                    ¿Por qué elegir Minimarket Kathy?
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">
+                    Te ahorramos tiempo y dinero en cada compra, combinando precios convenientes y la calidez de un negocio cercano.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- BENEFIT 1 -->
+                <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm text-center hover:shadow-md transition">
+                    <div class="w-16 h-16 bg-rose-100 text-brand-red rounded-2xl flex items-center justify-center text-2xl mx-auto mb-5">
+                        <i class="fa-solid fa-piggy-bank"></i>
+                    </div>
+                    <span class="text-xs font-extrabold tracking-wider uppercase text-brand-red">BENEFICIO 1</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">AHORRA</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        <strong>Promociones pensadas para tu bolsillo.</strong> Encuentra ofertas y productos de uso diario a precios verdaderamente atractivos.
+                    </p>
+                </div>
+
+                <!-- BENEFIT 2 -->
+                <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm text-center hover:shadow-md transition">
+                    <div class="w-16 h-16 bg-amber-100 text-amber-700 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-5">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <span class="text-xs font-extrabold tracking-wider uppercase text-amber-700">BENEFICIO 2</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">MÁS CERCA, MÁS FÁCIL</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        <strong>Compra lo que necesitas sin perder tiempo.</strong> Productos de consumo diario a pasos de casa para resolver tus compras rápido.
+                    </p>
+                </div>
+
+                <!-- BENEFIT 3 -->
+                <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm text-center hover:shadow-md transition">
+                    <div class="w-16 h-16 bg-emerald-100 text-brand-green rounded-2xl flex items-center justify-center text-2xl mx-auto mb-5">
+                        <i class="fa-solid fa-heart font-bold"></i>
+                    </div>
+                    <span class="text-xs font-extrabold tracking-wider uppercase text-brand-green">BENEFICIO 3</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">ATENCIÓN CERCANA</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        <strong>Aquí te conocemos.</strong> Una atención amable, cercana y personalizada, exactamente como debe ser en un negocio de barrio.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 4 — SECCIÓN EMOCIONAL / STORYTELLING -->
+    <section class="py-12 md:py-20 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white relative overflow-hidden">
+        <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none">
+            <i class="fa-solid fa-basket-shopping text-[300px]"></i>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                
+                <div class="md:col-span-7 space-y-4">
+                    <div class="inline-flex items-center gap-2 bg-brand-red/30 text-rose-300 border border-brand-red/50 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-lightbulb"></i> Situación Cotidiana
+                    </div>
+                    
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                        ¿Te falta algo para hoy?
+                    </h2>
+
+                    <div class="space-y-3 text-slate-300 text-base sm:text-lg font-normal leading-relaxed">
+                        <p class="text-amber-200 italic font-serif">
+                            “Ese producto que necesitabas. Ese ingrediente que faltaba. Esa compra urgente que no podía esperar...”
+                        </p>
+                        <p>
+                            Y no quieres cruzar toda la ciudad ni perder media hora en las filas interminables del supermercado.
+                        </p>
+                        <p>
+                            Quieres algo simple: <strong>encontrarlo rápido, pagar un buen precio y seguir con tu día.</strong>
+                        </p>
+                        <p class="text-white font-bold text-lg pt-2 border-t border-slate-700">
+                            Para eso está Minimarket Kathy.
+                        </p>
+                    </div>
+
+                    <div class="pt-4 flex flex-wrap items-center gap-3 text-sm font-black text-brand-yellow">
+                        <span class="bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">Más cerca.</span>
+                        <span class="bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">Más fácil.</span>
+                        <span class="bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">Más conveniente.</span>
+                    </div>
+                </div>
+
+                <div class="md:col-span-5 bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/15 text-center">
+                    <div class="w-16 h-16 bg-brand-green/20 text-brand-green rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">¿Quieres consultar si lo tenemos?</h3>
+                    <p class="text-xs text-slate-300 mb-5">Escríbenos directamente y te guardamos el producto para cuando pases a buscarlo.</p>
+                    <a href="#" onclick="openWhatsAppQuery('Hola, quería consultar si tienen stock de...')" class="inline-block w-full bg-brand-green hover:bg-brand-greenhover text-white font-bold py-3.5 px-6 rounded-xl shadow-lg transition text-sm">
+                        Preguntar disponibilidad por WhatsApp
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5 — SECCIÓN DE CATEGORÍAS -->
+    <section id="categorias" class="py-12 md:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-brand-red">Todo en un solo lugar</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+                    Encuentra lo que necesitas
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">
+                    Explora nuestras categorías principales con variedad de marcas y stock diario disponible.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4 sm:gap-6">
+
+                <!-- CAT 1 -->
+                <div onclick="filterOrInquireCategory('Almacén')" class="group cursor-pointer bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 hover:bg-rose-50/60 hover:border-brand-red/30 transition shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-3xl">🛒</span>
+                        <span class="text-slate-400 group-hover:text-brand-red transition"><i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base group-hover:text-brand-red transition">Almacén</h3>
+                    <p class="text-xs text-slate-500 mt-1">Arroz, fideos, aceites, conservas y abarrotes generales.</p>
+                </div>
+
+                <!-- CAT 2 -->
+                <div onclick="filterOrInquireCategory('Lácteos')" class="group cursor-pointer bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 hover:bg-rose-50/60 hover:border-brand-red/30 transition shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-3xl">🥛</span>
+                        <span class="text-slate-400 group-hover:text-brand-red transition"><i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base group-hover:text-brand-red transition">Lácteos</h3>
+                    <p class="text-xs text-slate-500 mt-1">Leche, yogures, quesos, mantequillas y crema.</p>
+                </div>
+
+                <!-- CAT 3 -->
+                <div onclick="filterOrInquireCategory('Carnes')" class="group cursor-pointer bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 hover:bg-rose-50/60 hover:border-brand-red/30 transition shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-3xl">🥩</span>
+                        <span class="text-slate-400 group-hover:text-brand-red transition"><i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base group-hover:text-brand-red transition">Carnes</h3>
+                    <p class="text-xs text-slate-500 mt-1">Cortes seleccionados, cecinas y embutidos de calidad.</p>
+                </div>
+
+                <!-- CAT 4 -->
+                <div onclick="filterOrInquireCategory('Pollo')" class="group cursor-pointer bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 hover:bg-rose-50/60 hover:border-brand-red/30 transition shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-3xl">🍗</span>
+                        <span class="text-slate-400 group-hover:text-brand-red transition"><i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base group-hover:text-brand-red transition">Pollo</h3>
+                    <p class="text-xs text-slate-500 mt-1">Pechugas, trutros y cortes frescos listos para cocinar.</p>
+                </div>
+
+                <!-- CAT 5 -->
+                <div onclick="filterOrInquireCategory('Huevos')" class="group cursor-pointer bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 hover:bg-rose-50/60 hover:border-brand-red/30 transition shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-3xl">🥚</span>
+                        <span class="text-slate-400 group-hover:text-brand-red transition"><i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base group-hover:text-brand-red transition">Huevos</h3>
+                    <p class="text-xs text-slate-500 mt-1">Huevos frescos por unidad, docena o bandeja económica.</p>
+                </div>
+
+                <!-- CAT 6 -->
+                <div onclick="filterOrInquireCategory('Congelados')" class="group cursor-pointer bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 hover:bg-rose-50/60 hover:border-brand-red/30 transition shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-3xl">🧊</span>
+                        <span class="text-slate-400 group-hover:text-brand-red transition"><i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base group-hover:text-brand-red transition">Congelados</h3>
+                    <p class="text-xs text-slate-500 mt-1">Verduras, hamburguesas, papas prefritas y helados.</p>
+                </div>
+
+                <!-- CAT 7 -->
+                <div onclick="filterOrInquireCategory('Bebidas')" class="group cursor-pointer bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 hover:bg-rose-50/60 hover:border-brand-red/30 transition shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-3xl">🥤</span>
+                        <span class="text-slate-400 group-hover:text-brand-red transition"><i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base group-hover:text-brand-red transition">Bebidas</h3>
+                    <p class="text-xs text-slate-500 mt-1">Gaseosas, jugos, aguas minerales y bebidas energéticas.</p>
+                </div>
+
+                <!-- CAT 8 -->
+                <div onclick="filterOrInquireCategory('Aseo')" class="group cursor-pointer bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 hover:bg-rose-50/60 hover:border-brand-red/30 transition shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-3xl">🧼</span>
+                        <span class="text-slate-400 group-hover:text-brand-red transition"><i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base group-hover:text-brand-red transition">Aseo</h3>
+                    <p class="text-xs text-slate-500 mt-1">Detergentes, lavaloza, cloro, desinfectantes y papel.</p>
+                </div>
+
+                <!-- CAT 9 -->
+                <div onclick="filterOrInquireCategory('Consumo diario')" class="group cursor-pointer bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 hover:bg-rose-50/60 hover:border-brand-red/30 transition shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-3xl">🏠</span>
+                        <span class="text-slate-400 group-hover:text-brand-red transition"><i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base group-hover:text-brand-red transition">Consumo Diario</h3>
+                    <p class="text-xs text-slate-500 mt-1">Pan fresco, snacks, galletas y antojos de la tarde.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 6 — “NO TE PIERDAS LAS OFERTAS” (Lead Generation) -->
+    <section class="py-12 md:py-16 bg-gradient-to-br from-brand-red to-rose-800 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            
+            <span class="inline-block bg-white/20 backdrop-blur-md text-white font-extrabold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-4 border border-white/20">
+                📲 Canal de Ofertas del Barrio
+            </span>
+
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">
+                Las mejores ofertas no deberían pasar desapercibidas.
+            </h2>
+
+            <p class="mt-3 text-rose-100 text-base sm:text-lg max-w-2xl mx-auto">
+                Síguenos y recibe información sobre promociones, ofertas y novedades de Minimarket Kathy directamente en tu celular.
+            </p>
+
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
+                
+                <!-- WHATSAPP DIRECT CTA -->
+                <a href="#" onclick="openWhatsAppQuery('Hola Minimarket Kathy, quiero unirme a la lista de ofertas semanales por WhatsApp')" class="w-full bg-brand-green hover:bg-brand-greenhover text-white font-black py-4 px-6 rounded-2xl shadow-xl transition flex items-center justify-center gap-2.5 text-base">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <span>Quiero recibir las ofertas</span>
+                </a>
+
+            </div>
+
+            <p class="text-xs text-rose-200 mt-4">
+                🔒 Respetamos tu privacidad. Solo enviamos ofertas destacadas de Minimarket Kathy. Sin spam.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- SECTION 8 — SECCIÓN DE CONFIANZA -->
+    <section class="py-12 md:py-16 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm text-center">
+                <span class="text-brand-red text-xs font-black uppercase tracking-widest">Compromiso Local</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1 mb-4">
+                    Compra cerca. Compra fácil. Compra con confianza.
+                </h2>
+                
+                <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+                    Somos un negocio local enfocado en darte una solución rápida, económica y cercana a tus compras cotidianas. Con un trato amable, productos frescos y comunicación directa por WhatsApp con tus vecinos.
+                </p>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8 pt-8 border-t border-slate-100 text-slate-700 font-semibold text-xs sm:text-sm">
+                    <div class="flex flex-col items-center gap-1">
+                        <i class="fa-solid fa-store text-brand-red text-2xl mb-1"></i>
+                        <span>Negocio de Barrio</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1">
+                        <i class="fa-solid fa-face-smile text-brand-yellow text-2xl mb-1"></i>
+                        <span>Atención Amable</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1">
+                        <i class="fa-solid fa-basket-shopping text-emerald-600 text-2xl mb-1"></i>
+                        <span>Uso Diario</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1">
+                        <i class="fa-solid fa-comments text-brand-green text-2xl mb-1"></i>
+                        <span>Contacto Directo</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 9 — TESTIMONIOS -->
+    <section id="testimonios" class="py-12 md:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-brand-red">Opiniones de vecinos</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+                    Lo que dicen nuestros clientes
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">
+                    Espacio preparado para integrar testimonios y opiniones reales de quienes compran en Minimarket Kathy.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- TESTIMONIAL 1 (Placeholder as requested) -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 text-sm gap-1 mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-700 text-sm italic font-medium leading-relaxed" data-field="test1-text">
+                            "[TESTIMONIO REAL DEL CLIENTE] Ejemplo de referencia: Siempre encuentro lo que necesito para el almuerzo y me entero de las mejores ofertas del día por WhatsApp."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-200/60 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-rose-100 text-brand-red font-bold flex items-center justify-center text-xs">
+                            C1
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-900" data-field="test1-name">[NOMBRE DEL CLIENTE 01]</p>
+                            <p class="text-[11px] text-slate-500">Vecino del sector</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TESTIMONIAL 2 -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 text-sm gap-1 mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-700 text-sm italic font-medium leading-relaxed" data-field="test2-text">
+                            "[TESTIMONIO REAL DEL CLIENTE] Me salva la vida cuando me falta algún ingrediente a última hora. La atención es excelente y súper rapida."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-200/60 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center text-xs">
+                            C2
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-900" data-field="test2-name">[NOMBRE DEL CLIENTE 02]</p>
+                            <p class="text-[11px] text-slate-500">Compradora frecuente</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TESTIMONIAL 3 -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 text-sm gap-1 mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-700 text-sm italic font-medium leading-relaxed" data-field="test3-text">
+                            "[TESTIMONIO REAL DEL CLIENTE] Excelentes ofertas en productos congelados y bebidas. Muy buena opción para no tener que ir al supermercado."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-200/60 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-emerald-100 text-brand-green font-bold flex items-center justify-center text-xs">
+                            C3
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-900" data-field="test3-name">[NOMBRE DEL CLIENTE 03]</p>
+                            <p class="text-[11px] text-slate-500">Cliente local</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 10 — SECCIÓN DE CONTACTO / UBICACIÓN -->
+    <section id="contacto" class="py-12 md:py-20 bg-slate-100 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- CONTACT INFORMATION -->
+                <div class="lg:col-span-5 bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                    <div>
+                        <span class="text-xs font-extrabold text-brand-red uppercase tracking-wider">¿Necesitas algo?</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
+                            ¿Necesitas algo? Hablemos.
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2">
+                            Escríbenos por WhatsApp para consultar por productos, ofertas o disponibilidad en tienda.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 pt-2 border-t border-slate-100">
+                        
+                        <!-- DIRECTION -->
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-rose-50 text-brand-red flex items-center justify-center shrink-0 text-sm mt-0.5">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase text-slate-400">Dirección</h4>
+                                <p class="text-sm font-semibold text-slate-800" data-field="address">[DIRECCIÓN DEL MINIMARKET — PENDIENTE]</p>
+                            </div>
+                        </div>
+
+                        <!-- HOURS -->
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 text-sm mt-0.5">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase text-slate-400">Horario de Atención</h4>
+                                <p class="text-sm font-semibold text-slate-800" data-field="hours">[HORARIO — PENDIENTE]</p>
+                            </div>
+                        </div>
+
+                        <!-- WHATSAPP -->
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-brand-green flex items-center justify-center shrink-0 text-sm mt-0.5">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase text-slate-400">WhatsApp Oficial</h4>
+                                <p class="text-sm font-semibold text-slate-800" data-field="whatsapp">[WHATSAPP_OFICIAL_PENDIENTE]</p>
+                            </div>
+                        </div>
+
+                        <!-- SOCIAL MEDIA -->
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 text-sm mt-0.5">
+                                <i class="fa-solid fa-share-nodes"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase text-slate-400">Redes Sociales</h4>
+                                <p class="text-sm font-semibold text-slate-800" data-field="instagram">Instagram: [INSTAGRAM — PENDIENTE]</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="pt-2">
+                        <a href="#" onclick="openWhatsApp(event)" class="w-full bg-brand-green hover:bg-brand-greenhover text-white font-bold py-3.5 px-5 rounded-2xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Habla con nosotros por WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- MAP PLACEHOLDER / VISUAL LOCATION CARD -->
+                <div class="lg:col-span-7 bg-white p-4 sm:p-6 rounded-3xl border border-slate-200 shadow-sm h-full flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-slate-900 text-base">📍 Ubicación de Minimarket Kathy</h3>
+                            <span class="text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">Mapa de referencia</span>
+                        </div>
+
+                        <!-- SIMULATED MAP INTERACTION -->
+                        <div id="map-container" class="relative bg-slate-200 h-72 sm:h-80 rounded-2xl overflow-hidden border border-slate-300 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Mapa de ubicación de Minimarket Kathy" 
+                                 class="w-full h-full object-cover opacity-60">
+                            
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent"></div>
+
+                            <div class="absolute text-center p-6 text-white max-w-sm">
+                                <div class="w-12 h-12 bg-brand-red rounded-full flex items-center justify-center text-white mx-auto mb-3 shadow-lg text-xl animate-bounce">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <h4 class="font-extrabold text-lg text-white">Minimarket Kathy</h4>
+                                <p class="text-xs text-slate-200 mt-1" data-field="address-map">[DIRECCIÓN DEL MINIMARKET — PENDIENTE]</p>
+                                <span class="inline-block mt-3 text-[11px] bg-white/20 backdrop-blur-md border border-white/30 text-white font-bold px-3 py-1 rounded-full">
+                                    Espacio preparado para Google Maps
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-slate-500 mt-4 text-center">
+                        💡 Una vez proporcionada la dirección exacta, el mapa interactivo mostrará la ruta de llegada directa para tus vecinos.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 11 — CTA FINAL -->
+    <section class="py-12 md:py-20 bg-white border-t border-slate-200 text-center">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            
+            <div class="w-14 h-14 bg-rose-100 text-brand-red rounded-2xl flex items-center justify-center text-2xl mx-auto">
+                <i class="fa-solid fa-basket-shopping"></i>
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight">
+                ¿Qué necesitas hoy?
+            </h2>
+
+            <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto">
+                Revisa nuestras ofertas o escríbenos por WhatsApp y encuentra una forma más rápida y conveniente de resolver tus compras diarias.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                <a href="#ofertas" class="w-full sm:w-auto bg-brand-red hover:bg-brand-redhover text-white text-base font-extrabold px-8 py-4 rounded-2xl shadow-lg transition">
+                    Ver ofertas
+                </a>
+                <a href="#" onclick="openWhatsApp(event)" class="w-full sm:w-auto bg-brand-green hover:bg-brand-greenhover text-white text-base font-extrabold px-8 py-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <span>Habla con nosotros por WhatsApp</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
+                
+                <div class="md:col-span-5 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-brand-red rounded-lg flex items-center justify-center text-white font-black text-base">
+                            MK
+                        </div>
+                        <span class="text-xl font-bold text-white">Minimarket Kathy</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
+                        “Tus compras diarias, más cerca, más fácil y con mejores ofertas.”
+                    </p>
+                </div>
+
+                <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-6 text-xs">
+                    <div>
+                        <h4 class="font-bold text-white uppercase tracking-wider mb-3">Navegación</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#ofertas" class="hover:text-white transition">Ofertas Destacadas</a></li>
+                            <li><a href="#por-que" class="hover:text-white transition">¿Por qué elegirnos?</a></li>
+                            <li><a href="#categorias" class="hover:text-white transition">Categorías de Productos</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-white uppercase tracking-wider mb-3">Atención</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#contacto" class="hover:text-white transition">Ubicación y Horarios</a></li>
+                            <li><a href="#testimonios" class="hover:text-white transition">Opiniones de clientes</a></li>
+                            <li><a href="#" onclick="openWhatsApp(event)" class="hover:text-white transition">Consulta por WhatsApp</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-span-2 sm:col-span-1">
+                        <h4 class="font-bold text-white uppercase tracking-wider mb-3">Redes & Contacto</h4>
+                        <ul class="space-y-2">
+                            <li><span class="text-slate-500">WhatsApp:</span> <span data-field="whatsapp-foot">[PENDIENTE]</span></li>
+                            <li><span class="text-slate-500">Instagram:</span> <span data-field="insta-foot">[PENDIENTE]</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>© Minimarket Kathy. Todos los derechos reservados.</p>
+                <p>Vitrina digital optimizada para teléfonos móviles y conversión local.</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON (Always visible on mobile & desktop) -->
+    <div class="fixed bottom-5 right-5 z-50">
+        <button onclick="openWhatsApp(event)" class="badge-pulse bg-brand-green hover:bg-brand-greenhover text-white font-bold p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-2xl flex items-center gap-2.5 transition transform hover:scale-105" aria-label="Contactar por WhatsApp">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+            <span class="hidden sm:inline text-sm font-extrabold">¿Consultas? Escríbenos</span>
+        </button>
+    </div>
+
+    <!-- MODAL CONFIGURADOR DE DATOS REALES (Permite personalizar los placeholders) -->
+    <div id="config-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-rose-100 text-brand-red flex items-center justify-center">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <h3 class="font-black text-slate-900 text-lg">Personalizar Datos Oficiales</h3>
+                </div>
+                <button onclick="toggleConfigModal()" class="text-slate-400 hover:text-slate-600 text-lg p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <p class="text-xs text-slate-500 leading-relaxed">
+                Ingresa los datos reales a continuación para ver cómo lucirá la página de Minimarket Kathy sin los marcadores [PENDIENTE].
+            </p>
+
+            <form id="store-config-form" onsubmit="saveStoreConfig(event)" class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Número de WhatsApp Oficial (con código de país):</label>
+                    <input type="text" id="cfg-whatsapp" placeholder="Ej: +56912345678" class="w-full border border-slate-300 rounded-xl p-2.5 text-slate-800 font-medium focus:ring-2 focus:ring-brand-red focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Dirección del Minimarket:</label>
+                    <input type="text" id="cfg-address" placeholder="Ej: Av. Principal #1234, Barrio Central" class="w-full border border-slate-300 rounded-xl p-2.5 text-slate-800 font-medium focus:ring-2 focus:ring-brand-red focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Horario de Atención:</label>
+                    <input type="text" id="cfg-hours" placeholder="Ej: Lunes a Sábado: 08:30 - 21:30 | Domingo: 09:00 - 15:00" class="w-full border border-slate-300 rounded-xl p-2.5 text-slate-800 font-medium focus:ring-2 focus:ring-brand-red focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Instagram (@usuario):</label>
+                    <input type="text" id="cfg-instagram" placeholder="Ej: @minimarketkathy" class="w-full border border-slate-300 rounded-xl p-2.5 text-slate-800 font-medium focus:ring-2 focus:ring-brand-red focus:outline-none">
+                </div>
+
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="toggleConfigModal()" class="w-1/2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-xl transition">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="w-1/2 bg-brand-red hover:bg-brand-redhover text-white font-bold py-3 rounded-xl shadow transition">
+                        Aplicar Cambios
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Store State with default Placeholders
+        let storeData = {
+            whatsapp: '[WHATSAPP_OFICIAL_PENDIENTE]',
+            address: '[DIRECCIÓN DEL MINIMARKET — PENDIENTE]',
+            hours: '[HORARIO — PENDIENTE]',
+            instagram: '[INSTAGRAM — PENDIENTE]'
+        };
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.className = 'fa-solid fa-bars text-xl';
+            } else {
+                icon.className = 'fa-solid fa-xmark text-xl';
+            }
+        }
+
+        // Config Modal Toggle
+        function toggleConfigModal() {
+            const modal = document.getElementById('config-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        // Save Config Logic
+        function saveStoreConfig(e) {
+            e.preventDefault();
+            const wa = document.getElementById('cfg-whatsapp').value.trim();
+            const addr = document.getElementById('cfg-address').value.trim();
+            const hrs = document.getElementById('cfg-hours').value.trim();
+            const insta = document.getElementById('cfg-instagram').value.trim();
+
+            if (wa) storeData.whatsapp = wa;
+            if (addr) storeData.address = addr;
+            if (hrs) storeData.hours = hrs;
+            if (insta) storeData.instagram = insta;
+
+            updateDOM();
+            toggleConfigModal();
+
+            // Display feedback banner
+            alert("✅ Datos actualizados temporalmente en la vista previa. ¡La plantilla ya refleja tu información!");
+        }
+
+        // Dynamic DOM updates for store information
+        function updateDOM() {
+            document.querySelectorAll('[data-field="whatsapp"]').forEach(el => el.textContent = storeData.whatsapp);
+            document.querySelectorAll('[data-field="address"]').forEach(el => el.textContent = storeData.address);
+            document.querySelectorAll('[data-field="address-map"]').forEach(el => el.textContent = storeData.address);
+            document.querySelectorAll('[data-field="hours"]').forEach(el => el.textContent = storeData.hours);
+            document.querySelectorAll('[data-field="instagram"]').forEach(el => el.textContent = 'Instagram: ' + storeData.instagram);
+            document.querySelectorAll('[data-field="whatsapp-foot"]').forEach(el => el.textContent = storeData.whatsapp);
+            document.querySelectorAll('[data-field="insta-foot"]').forEach(el => el.textContent = storeData.instagram);
+        }
+
+        // WhatsApp Link Generator Helper
+        function getWhatsAppURL(message) {
+            let number = storeData.whatsapp.replace(/[^0-9]/g, '');
+            if (!number || storeData.whatsapp.includes('PENDIENTE')) {
+                // Return dummy placeholder handler
+                return null;
+            }
+            return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+        }
+
+        // General WhatsApp Trigger
+        function openWhatsApp(e) {
+            if (e) e.preventDefault();
+            const message = "Hola Minimarket Kathy, quisiera consultar sobre ofertas y disponibilidad de productos.";
+            triggerWhatsApp(message);
+        }
+
+        // Specific Offer WhatsApp Trigger
+        function openWhatsAppOffer(productName, price) {
+            const message = `Hola Minimarket Kathy! 👋 Me interesa la oferta de "${productName}" a ${price}. ¿Tienen stock disponible?`;
+            triggerWhatsApp(message);
+        }
+
+        // Category Query WhatsApp Trigger
+        function openWhatsAppQuery(customText) {
+            triggerWhatsApp(customText);
+        }
+
+        // Category Click Handler
+        function filterOrInquireCategory(categoryName) {
+            const message = `Hola Minimarket Kathy, quisiera saber qué productos u ofertas tienen disponibles en la categoría de ${categoryName}.`;
+            triggerWhatsApp(message);
+        }
+
+        function triggerWhatsApp(message) {
+            const url = getWhatsAppURL(message);
+            if (!url) {
+                alert(`📱 WhatsApp Oficial Pendiente:\n\nPróximamente podrás chatear al instante. Actualmente el número está en fase de incorporación: [WHATSAPP_OFICIAL_PENDIENTE].\n\nPuedes probar ingresando un número temporal usando el botón "Editar [DATOS PENDIENTES]" en la barra superior.`);
+            } else {
+                window.open(url, '_blank');
+            }
+        }
+    </script>
+</body>
+</html>
